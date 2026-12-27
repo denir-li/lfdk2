@@ -7,7 +7,26 @@ Fork to fix for Ubuntu 24.04 LTS (Kernel 6.8), how to use:
 3. sudo insmod bin/lfdd_drv.ko
 4. sudo bin/lfdk
 
-If you have any questions, please feel free to contact me by E-Mail - Denir Li (<denir.li@gmail.com>).
+If you have any questions, please feel free to open an [issue](https://github.com/denir-li/lfdk2/issues) - Denir Li (<denir-li@users.noreply.github.com>).
+
+## Next generation: DFDK
+
+LFDK is continued as [DFDK (Denir Firmware Debug Kit)](https://github.com/denir-li/dfdk), which keeps the text UI and
+
+* runs on Linux (also without a kernel module), FreeBSD, Haiku, Windows, UEFI, DOS and BIOS (GRUB)
+* shows memory above 4GB and all 4KB of PCIe configuration space
+* decodes PCI registers like `lspci -vvv`
+* adds MSRs, ACPI/SMBIOS tables, SMBus/SPD, UEFI variables, Super I/O, the Intel TCO watchdog, searching, saving and comparing
+
+New features go there. LFDK only gets fixes.
+
+## Changes
+
+* v2.0.5
+  * Fixed that showing memory in the PCI hole below 4GB, such as `C0000000` or the PCIe configuration space, crashed LFDK or restarted the system (CentOS, RHEL) on machines with more than about 3GB of RAM
+  * Writing to pages that the kernel keeps read only is ignored now, it crashed too
+  * Writing to MMIO above the end of RAM works now
+* v2.0.4: Kernel 6.8 (Ubuntu 24.04 LTS)
 
 
 ## Source:
