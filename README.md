@@ -2,7 +2,7 @@
 
 Fork to fix for Ubuntu 24.04 LTS (Kernel 6.8), how to use:
 
-1. sudo apt-get -y install libncurses5-dev
+1. sudo apt-get -y install libncurses-dev
 2. make
 3. sudo insmod bin/lfdd_drv.ko
 4. sudo bin/lfdk
